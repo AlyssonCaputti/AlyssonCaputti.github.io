@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  Fonte do currículo. Para gerar o PDF (1 página A4), na pasta curriculo/:
+  msedge --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=Alysson-Caputti-Engenheiro-de-Dados.pdf fonte/curriculo.html
+  Fonte tipográfica: Latin Modern Roman (GUST Font License), em fonte/fontes/.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alysson Caputti, Engenheiro de Dados</title>
+<style>
+  @font-face { font-family: "LM Roman"; src: url("fontes/lmroman10-regular.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "LM Roman"; src: url("fontes/lmroman10-bold.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "LM Roman"; src: url("fontes/lmroman10-italic.otf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "LM Roman"; src: url("fontes/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; }
+
+  @page { size: A4; margin: 9mm 13mm 7mm 13mm; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "LM Roman", "Latin Modern Roman", "CMU Serif", Cambria, Georgia, serif;
+    font-size: 9.3pt;
+    line-height: 1.15;
+    color: #000;
+    background: #fff;
+    text-align: justify;
+    hyphens: manual;
+  }
+  a { color: inherit; text-decoration: none; }
+  b { font-weight: 700; }
+
+  header { text-align: center; margin-bottom: 4pt; }
+  header h1 { font-size: 17pt; font-weight: 700; margin: 0 0 1pt; }
+  header p { margin: 0; line-height: 1.25; }
+  header .contato { font-size: 9pt; }
+
+  h2 {
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 5pt 0 2.5pt;
+    padding-bottom: 1pt;
+    border-bottom: 0.6pt solid #000;
+  }
+  section > p { margin: 0; }
+
+  .cargo { display: flex; justify-content: space-between; margin-top: 3pt; }
+  .cargo + .cargo { margin-top: 0; }
+  .cargo i { font-style: italic; }
+  .projeto { margin-top: 2pt; }
+  .projeto i { font-style: italic; }
+
+  ul { margin: 0; padding-left: 10pt; list-style: none; }
+  li { position: relative; margin: 0; }
+  li::before { content: "\2022"; position: absolute; left: -9pt; }
+
+  .competencias p { margin: 0; }
+  .formacao p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Alysson Caputti</h1>
+  <p>Engenheiro de Dados | Data Engineer</p>
+  <p class="contato">Curitiba, PR | Remoto, híbrido ou presencial</p>
+  <p class="contato"><a href="mailto:alyssoncaputti@gmail.com">alyssoncaputti@gmail.com</a> | <a href="https://linkedin.com/in/avcaputti">linkedin.com/in/avcaputti</a> | <a href="https://github.com/AlyssonCaputti">github.com/AlyssonCaputti</a></p>
+</header>
+
+<section>
+  <h2>Resumo profissional</h2>
+  <p>Engenheiro de Dados com a plataforma de dados de uma distribuidora em produção, construída do zero e operada de ponta a ponta: <b>Python</b>, <b>SQL</b>, <b>ETL/ELT</b>, <b>Airflow</b>, <b>dbt</b>, <b>modelagem dimensional</b> e <b>Azure</b>; <b>PySpark</b>, <b>Delta Lake</b> e <b>BigQuery</b> em projetos pessoais. Com foco em <b>system design</b>, desenho pipelines <b>idempotentes</b>, com publicação <b>atômica</b>, <b>data contracts</b> e <b>observabilidade</b>, que alimentam 14 dashboards e o <b>agente de IA</b> de um parceiro externo. Desenvolvo com agentes de IA no <b>Claude Code</b>. Cortei R$ 84 mil por ano internalizando a consultoria de dados.</p>
+</section>
+
+<section>
+  <h2>Experiência profissional</h2>
+
+  <div class="cargo"><span><b>GP Corp BR</b>, importação e distribuição de pneus</span><span>06/2025 - Atual</span></div>
+  <div class="cargo"><i>Engenheiro de Dados (Data Engineer)</i><i>Curitiba, PR (Híbrido)</i></div>
+  <ul>
+    <li>Referência como profissional de dados, construí do zero a <b>plataforma de dados</b> da empresa: <b>ingestão</b> de 6 fontes (<b>SAP Business One</b>, <b>APIs</b> do GA4 e Octadesk, Wake, planilhas, CSVs) no <b>MySQL</b>, 30+ tabelas.</li>
+    <li><b>Orquestrei</b> os <b>pipelines batch</b> em <b>Apache Airflow</b> com <b>Docker</b>: custo e estoque a cada 5 min, faturamento a cada 30 min e carga diária, com DAGs geradas por configuração, <b>retry</b> automático e alerta por e-mail.</li>
+    <li>Garanti <b>idempotência</b> e <b>atomicidade</b>: 4 estratégias de carga (replace, truncate, date_range, <b>upsert</b>) e <b>publicação atômica</b> via RENAME TABLE (tabela sombra validada e troca num passo só); reprocessar não duplica e o BI nunca lê tabela incompleta.</li>
+    <li>Entreguei a <b>integração de dados</b> com um parceiro externo (agente de IA no WhatsApp): 11 tabelas do SAP em cerca de 2 min, com <b>validação pré-carga</b> (schema, chave, volume), <b>lock</b>, tabela de controle e 206 testes.</li>
+    <li>Integrei SAP, CRM e Driva numa <b>API</b> em <b>FastAPI</b> com 792 testes, com deploy a cada merge pelo <b>GitHub Actions</b>.</li>
+    <li>Modelei o <b>data warehouse</b> em <b>arquitetura medallion</b> (Bronze, Silver, Gold) com <b>dbt Core</b> e <b>modelagem dimensional Kimball</b> (<b>star schema</b>, fatos e dimensões), com <b>documentação</b> e <b>lineage</b> no dbt docs.</li>
+    <li>Levei o diagnóstico de falha de horas para minutos com <b>observabilidade</b>: <b>data contracts</b> e <b>dbt test</b> que travam a carga no <b>schema drift</b> do SAP, alertas de <b>freshness</b>, <b>SLA</b> às 8h e o painel Vigia ETL lendo o <b>log</b> de cada execução.</li>
+    <li>Otimizei a <b>performance</b> do faturamento de 140s para 76s (47x menos memória) trocando a carga full de 256 mil linhas por <b>carga incremental</b> em <b>Parquet</b>/PyArrow, e janela de 2 meses para <b>dado atrasado</b>.</li>
+    <li>Publiquei na <b>Azure</b> o hub de BI com 14 <b>dashboards</b> de KPIs, login e <b>RBAC</b>, <b>PII</b> mascarada na Silver (<b>LGPD</b>), backup diário e telemetria de uso, consumido por comercial, marketing, B2B, garantia e uma agência parceira externa.</li>
+  </ul>
+
+  <div class="cargo"><span><b>Freelance</b>, sistema web de gestão de produtos</span><span>01/2025 - 03/2025</span></div>
+  <div class="cargo"><i>Desenvolvedor Python</i><i>Remoto</i></div>
+  <ul>
+    <li>Entreguei em produção um sistema web em <b>Python</b>, <b>Django</b> e <b>PostgreSQL</b>, com CRUD e <b>CI/CD</b>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Projetos</h2>
+
+  <div class="projeto"><b>FinFlow</b> (fintec-project) | <i>PySpark, Delta Lake, dbt, DuckDB, Airflow, Python</i></div>
+  <ul>
+    <li><b>Lakehouse</b> de fundos (CVM) em <b>Delta Lake</b> com <b>PySpark</b>: 6,59 milhões de linhas reais na Bronze com commit idempotente, <b>MERGE</b> por partição com rebuild de checksum idêntico e <b>CDC</b>; <b>SCD2</b> do cadastro e CPF em HMAC (<b>LGPD</b>) com testes; Gold em <b>dbt</b> e <b>DuckDB</b> e orquestração em <b>Airflow</b>.</li>
+  </ul>
+
+  <div class="projeto"><b>frota-brasil-pipeline</b> | <i>Python, PySpark, dbt, Airflow, BigQuery (GCP), Parquet, Docker</i></div>
+  <ul>
+    <li>Converti a frota nacional (22,4 milhões de linhas por mês) de TXT para <b>Parquet</b> com <b>PySpark</b>, 18x menor, com carga <b>idempotente</b> por mês, <b>backfill</b> mês a mês e DAG mensal no <b>Airflow</b>; cortei 97% dos bytes lidos no <b>BigQuery</b> na consulta de um mês com <b>particionamento</b> e <b>clustering</b> (US$ 3.457 para US$ 96 por mês, projetado).</li>
+  </ul>
+
+  <div class="projeto"><b>FIELDWISE</b> (NASA Space Apps Challenge 2026) | <i>Python, Next.js</i></div>
+  <ul>
+    <li>Apoio à decisão de rotação de culturas com 30 anos de <b>NASA POWER</b> e <b>SoilGrids</b> e balanço hídrico FAO 56.</li>
+  </ul>
+</section>
+
+<section class="competencias">
+  <h2>Competências técnicas</h2>
+  <p><b>Linguagens e Processamento</b>: Python (pandas, PyArrow, Polars), SQL, Apache Spark (PySpark), Delta Lake, Bash</p>
+  <p><b>Orquestração e Ingestão</b>: Apache Airflow (DAGs, retry, backfill), ETL, ELT, batch, carga incremental, APIs REST</p>
+  <p><b>System Design e Modelagem</b>: arquitetura de dados, dbt Core (testes, documentação, lineage), medallion, Kimball, star schema, data warehouse, data lake</p>
+  <p><b>Confiabilidade</b>: idempotência, atomicidade, transações, upsert, reprocessamento, dado atrasado, reconciliação</p>
+  <p><b>Data Quality e Observabilidade</b>: data contracts, dbt test, quality gate, quarentena, freshness, SLA, logs, alertas</p>
+  <p><b>Cloud e Bancos</b>: Azure (hub em produção), GCP (BigQuery: particionamento, clustering), VPS, MySQL, PostgreSQL, DuckDB</p>
+  <p><b>DevOps e Governança</b>: Docker, Git (code review), GitHub Actions (CI/CD), pytest (unitários, integração), Linux, RBAC, LGPD</p>
+  <p><b>BI e Análise</b>: SQL, Power BI, Excel, KPIs, dashboards, Google Analytics 4, self-service</p>
+  <p><b>APIs</b>: FastAPI, Pydantic, REST, Django, SAP Business One Service Layer</p>
+  <p><b>IA e Machine Learning</b>: dados prontos para IA (integração validada para agente de IA), modelo de ML em produção (82% de acurácia), engenharia de features, desenvolvimento com agentes de IA (Claude Code)</p>
+</section>
+
+<section class="formacao">
+  <h2>Formação acadêmica, certificações e idiomas</h2>
+  <p><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b>, PUCPR</p>
+  <p>Disciplinas: Banco de Dados, Fundamentos de Big Data, Cloud Computing, DevOps, Inteligência Analítica em Negócios. Time de Programação Competitiva da PUCPR (ICPC).</p>
+  <p><b>Certificações</b>: Google Cloud Computing Foundations: Data, ML and AI (Google, 04/2025); 4 Google Cloud Skill Badges (2025 a 2026); Análise de Dados (Microsoft, 08/2025); Desenvolvimento de Software (Microsoft, 07/2025).</p>
+  <p><b>Idiomas</b>: Português (nativo), Inglês, Espanhol.</p>
+</section>
+
+</body>
+</html>
