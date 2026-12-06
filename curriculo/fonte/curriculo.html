@@ -81,15 +81,15 @@
   <div class="cargo"><span><b>GP Corp BR</b>, importação e distribuição de pneus</span><span>06/2025 - Atual</span></div>
   <div class="cargo"><i>Engenheiro de Dados (Data Engineer)</i><i>Curitiba, PR (Híbrido)</i></div>
   <ul>
-    <li>Referência como profissional de dados, construí do zero a <b>plataforma de dados</b> da empresa: <b>ingestão</b> de 6 fontes (<b>SAP Business One</b>, <b>APIs</b> do GA4 e Octadesk, Wake, planilhas, CSVs) no <b>MySQL</b>, 30+ tabelas.</li>
-    <li><b>Orquestrei</b> os <b>pipelines batch</b> em <b>Apache Airflow</b> com <b>Docker</b>: custo e estoque a cada 5 min, faturamento a cada 30 min e carga diária, com DAGs geradas por configuração, <b>retry</b> automático e alerta por e-mail.</li>
-    <li>Garanti <b>idempotência</b> e <b>atomicidade</b>: 4 estratégias de carga (replace, truncate, date_range, <b>upsert</b>) e <b>publicação atômica</b> via RENAME TABLE (tabela sombra validada e troca num passo só); reprocessar não duplica e o BI nunca lê tabela incompleta.</li>
-    <li>Entreguei a <b>integração de dados</b> com um parceiro externo (agente de IA no WhatsApp): 11 tabelas do SAP em cerca de 2 min, com <b>validação pré-carga</b> (schema, chave, volume), <b>lock</b>, tabela de controle e 206 testes.</li>
+    <li>Referência como profissional de dados, construí do zero a <b>plataforma de dados</b> da empresa. A <b>ingestão</b> traz 6 fontes para o <b>MySQL</b>, em 30+ tabelas: <b>SAP Business One</b>, <b>APIs</b> do GA4 e Octadesk, Wake, planilhas e CSVs.</li>
+    <li><b>Orquestrei</b> os <b>pipelines batch</b> em <b>Apache Airflow</b> com <b>Docker</b>. Custo e estoque rodam a cada 5 min, o faturamento a cada 30 min e há uma carga diária. As DAGs são geradas por configuração, com <b>retry</b> automático e alerta por e-mail.</li>
+    <li>Garanti <b>idempotência</b> e <b>atomicidade</b> com 4 estratégias de carga (replace, truncate, date_range, <b>upsert</b>). A <b>publicação atômica</b> usa RENAME TABLE: a tabela sombra é validada e trocada num passo só. Reprocessar não duplica e o BI nunca lê tabela incompleta.</li>
+    <li>Entreguei a <b>integração de dados</b> com um parceiro externo, um agente de IA no WhatsApp. São 11 tabelas do SAP em cerca de 2 min. Tem <b>validação pré-carga</b> (schema, chave, volume), <b>lock</b>, tabela de controle e 206 testes.</li>
     <li>Integrei SAP, CRM e Driva numa <b>API</b> em <b>FastAPI</b> com 792 testes, com deploy a cada merge pelo <b>GitHub Actions</b>.</li>
-    <li>Modelei o <b>data warehouse</b> em <b>arquitetura medallion</b> (Bronze, Silver, Gold) com <b>dbt Core</b> e <b>modelagem dimensional Kimball</b> (<b>star schema</b>, fatos e dimensões), com <b>documentação</b> e <b>lineage</b> no dbt docs.</li>
-    <li>Levei o diagnóstico de falha de horas para minutos com <b>observabilidade</b>: <b>data contracts</b> e <b>dbt test</b> que travam a carga no <b>schema drift</b> do SAP, alertas de <b>freshness</b>, <b>SLA</b> às 8h e o painel Vigia ETL lendo o <b>log</b> de cada execução.</li>
-    <li>Otimizei a <b>performance</b> do faturamento de 140s para 76s (47x menos memória) trocando a carga full de 256 mil linhas por <b>carga incremental</b> em <b>Parquet</b>/PyArrow, e janela de 2 meses para <b>dado atrasado</b>.</li>
-    <li>Publiquei na <b>Azure</b> o hub de BI com 14 <b>dashboards</b> de KPIs, login e <b>RBAC</b>, <b>PII</b> mascarada na Silver (<b>LGPD</b>), backup diário e telemetria de uso, consumido por comercial, marketing, B2B, garantia e uma agência parceira externa.</li>
+    <li>Modelei o <b>data warehouse</b> em <b>arquitetura medallion</b> (Bronze, Silver, Gold) com <b>dbt Core</b>. A <b>modelagem dimensional Kimball</b> segue <b>star schema</b> com fatos e dimensões. <b>Documentação</b> e <b>lineage</b> ficam no dbt docs.</li>
+    <li>Levei o diagnóstico de falha de horas para minutos com <b>observabilidade</b>. <b>Data contracts</b> e <b>dbt test</b> travam a carga no <b>schema drift</b> do SAP. Há alertas de <b>freshness</b>, <b>SLA</b> às 8h e o painel Vigia ETL lendo o <b>log</b> de cada execução.</li>
+    <li>Otimizei a <b>performance</b> do faturamento de 140s para 76s, com 47x menos memória. Troquei a carga full de 256 mil linhas por <b>carga incremental</b> em <b>Parquet</b>/PyArrow, com janela de 2 meses para <b>dado atrasado</b>.</li>
+    <li>Publiquei na <b>Azure</b> o hub de BI com 14 <b>dashboards</b> de KPIs, login e <b>RBAC</b>. A <b>PII</b> fica mascarada na Silver (<b>LGPD</b>), com backup diário e telemetria de uso. Usam o hub comercial, marketing, B2B, garantia e uma agência parceira externa.</li>
   </ul>
 
   <div class="cargo"><span><b>Freelance</b>, sistema web de gestão de produtos</span><span>01/2025 - 03/2025</span></div>
@@ -104,12 +104,12 @@
 
   <div class="projeto"><b>FinFlow</b> (fintec-project) | <i>PySpark, Delta Lake, dbt, DuckDB, Airflow, Python</i></div>
   <ul>
-    <li><b>Lakehouse</b> de fundos (CVM) em <b>Delta Lake</b> com <b>PySpark</b>: 6,59 milhões de linhas reais na Bronze com commit idempotente, <b>MERGE</b> por partição com rebuild de checksum idêntico e <b>CDC</b>; <b>SCD2</b> do cadastro e CPF em HMAC (<b>LGPD</b>) com testes; Gold em <b>dbt</b> e <b>DuckDB</b> e orquestração em <b>Airflow</b>.</li>
+    <li><b>Lakehouse</b> de fundos (CVM), em construção, em <b>Delta Lake</b> com <b>PySpark</b>. A Bronze tem 6,59 milhões de linhas reais com commit idempotente. Na Silver, <b>MERGE</b> por partição com rebuild de checksum idêntico e <b>CDC</b>. <b>SCD2</b> do cadastro e CPF em HMAC (<b>LGPD</b>), com testes. Gold em <b>dbt</b> e <b>DuckDB</b> validada em fixtures e DAGs em <b>Airflow</b>.</li>
   </ul>
 
   <div class="projeto"><b>frota-brasil-pipeline</b> | <i>Python, PySpark, dbt, Airflow, BigQuery (GCP), Parquet, Docker</i></div>
   <ul>
-    <li>Converti a frota nacional (22,4 milhões de linhas por mês) de TXT para <b>Parquet</b> com <b>PySpark</b>, 18x menor, com carga <b>idempotente</b> por mês, <b>backfill</b> mês a mês e DAG mensal no <b>Airflow</b>; cortei 97% dos bytes lidos no <b>BigQuery</b> na consulta de um mês com <b>particionamento</b> e <b>clustering</b> (US$ 3.457 para US$ 96 por mês, projetado).</li>
+    <li>Converti a frota nacional (22,4 milhões de linhas por mês) de TXT para <b>Parquet</b> com <b>PySpark</b>, 18x menor. A carga é <b>idempotente</b> por mês, com <b>backfill</b> mês a mês e DAG mensal no <b>Airflow</b>. No <b>BigQuery</b>, <b>particionamento</b> e <b>clustering</b> cortaram 97% dos bytes lidos na consulta de um mês (US$ 3.457 para US$ 96 por mês, projetado).</li>
   </ul>
 
   <div class="projeto"><b>FIELDWISE</b> (NASA Space Apps Challenge 2026) | <i>Python, Next.js</i></div>
