@@ -135,9 +135,9 @@
 <div class="y-side-tt"><a href="https://github.com/AlyssonCaputti/fintec-project" target="_blank" rel="noopener">FinFlow</a><span class="y-ic-gh" aria-hidden="true"></span></div>
 <p>lakehouse de fundos (CVM) em Delta Lake com PySpark: MERGE, CDC e SCD2</p>
 </article><article class="y-side">
-<div class="y-side-img" aria-hidden="true"><code>docker compose run --rm etl</code></div>
-<div class="y-side-tt"><a href="https://github.com/AlyssonCaputti/climate-health-energy-medallion" target="_blank" rel="noopener">climate-health-energy-medallion</a><span class="y-ic-gh" aria-hidden="true"></span></div>
-<p>medallion com dengue, energia solar e clima</p>
+<div class="y-side-img" aria-hidden="true"><code>NASA POWER · FAO 56</code></div>
+<div class="y-side-tt"><a href="https://github.com/AlyssonCaputti/fieldwise" target="_blank" rel="noopener">FIELDWISE</a><span class="y-ic-gh" aria-hidden="true"></span></div>
+<p>NASA Space Apps 2026: 30 anos de clima e solo para decidir a rotação de culturas</p>
 </article></div>
 </div>
 <div class="y-ver"><a href="https://github.com/AlyssonCaputti" target="_blank" rel="noopener" data-en="see all on GitHub →">ver todos no GitHub →</a></div>
@@ -255,7 +255,7 @@
 </section>
 <h2 class="y-h1 y-rev" id="sobre" data-en="About me:">Sobre mim:</h2>
 <div class="y-sobre y-rev">
-<p>Sou <span class="y-a">engenheiro de dados</span> em Curitiba, com foco em <span class="y-a">system design</span>: antes do código, desenho como o sistema inteiro se comporta, das fontes aos contratos, às falhas e ao custo.<br><br>Também construo <span class="y-a">dados prontos para IA</span>: as tabelas que o agente de IA de um parceiro consulta no WhatsApp chegam validadas antes de cada troca. E desenvolvo com agentes de IA no Claude Code, como o sistema que monta meus currículos.<br><br>Sou referência como profissional de dados na GP Corp BR e construí a plataforma do zero, do dado cru ao painel que o vendedor abre de manhã.<br><br>Gosto de pipeline que se explica sozinho: <span class="y-a">contrato na entrada</span>, validação antes da carga e log de cada execução.<br><br>Formação em Análise e Desenvolvimento de Sistemas na <span class="y-a">PUCPR</span>, com o time de programação competitiva (ICPC).</p>
+<p>Sou <span class="y-a">engenheiro de dados</span> em Curitiba, com foco em <span class="y-a">system design</span>: antes do código, desenho como o sistema inteiro se comporta, das fontes aos contratos, às falhas e ao custo.<br><br>Também construo <span class="y-a">dados prontos para IA</span>: as tabelas que o agente de IA de um parceiro consulta no WhatsApp chegam validadas antes de cada troca. Desenvolvo com agentes de IA no Claude Code.<br><br>Sou referência como profissional de dados na GP Corp BR e construí a plataforma do zero, do dado cru ao painel que o vendedor abre de manhã.<br><br>Gosto de pipeline que se explica sozinho: <span class="y-a">contrato na entrada</span>, validação antes da carga e log de cada execução.<br><br>Formação em Análise e Desenvolvimento de Sistemas na <span class="y-a">PUCPR</span>, com o time de programação competitiva (ICPC).</p>
 <figure class="y-tilt"><img src="./fotos/sobre.jpg" width="750" height="1000" loading="lazy" alt="Alysson com um cachorro no colo, de moletom preto"></figure>
 </div>
 <h2 class="y-h1 y-rev" id="experiencia" data-en="My experience:">Minha experiência:</h2>
@@ -386,7 +386,7 @@
 <p class="y-m-chip">Garantia</p>
 <h3 class="y-m-h">Orquestração</h3>
 <p class="y-m-q">Ordem, cadência, dependência e retry declarados num lugar só.</p>
-<div class="y-m-2"><div><h4>Sem isso</h4><p>Quatro Tarefas Agendadas do Windows, sem dependência entre etapas, sem backfill e presas a uma máquina ligada.</p></div><div><h4>Como eu fiz</h4><p>Airflow em servidor Linux: 5 min, 30 min e diária às 10:10, DAGs geradas por configuração. Dagster foi considerado e descartado por maturidade de mercado (ADR-007).</p></div></div>
+<div class="y-m-2"><div><h4>Sem isso</h4><p>Quatro Tarefas Agendadas do Windows, sem dependência entre etapas, sem backfill e presas a uma máquina ligada.</p></div><div><h4>Como eu fiz</h4><p>Airflow com Docker em servidor Linux: 5 min, 30 min e diária às 10:10, DAGs geradas por configuração. Dagster foi considerado e descartado por maturidade de mercado (ADR-007).</p></div></div>
 <p class="y-m-links"><a href="#mapa/orq">Mapa: três relógios →</a><a href="#hub/orq">Hub: incremental e full →</a><a href="#frota/orq">frota: uma execução por mês →</a><a href="#parceiro/orq">Parceiro: uma carga por vez →</a><a href="#dih/orq">DIH: seis DAGs finas →</a></p>
 </div><div class="y-info" data-mk="c-contratos" hidden>
 <p class="y-m-chip">Garantia</p>
@@ -491,7 +491,7 @@
 <div id="ymodal-det"><div data-mk="pip-hub" hidden>
 <div class="y-m-2"><div><h4>Problema</h4><p>ERP com 30+ tabelas, algumas com mais de 480 colunas, que mudou de layout 4 vezes em dois meses. E falha silenciosa: a base ficou 3 dias parada com tudo verde.</p></div><div><h4>Decisão: Sem PySpark</h4><p>Cerca de 130 MB por rodada, 288 rodadas por dia. Subir a JVM custa 10 a 30 s, mais que o processamento inteiro. Spark só entra com cluster real e dezenas de GB.</p></div></div>
 <details class="y-m-mais"><summary>Contexto, o que eu fiz, alternativa descartada e incidente</summary>
-<div class="y-m-2"><div><h4>Contexto</h4><p>Distribuidora B2B sem time de dados. Uma consultoria terceirizada custava R$ 7 mil por mês e as cargas rodavam em Tarefas Agendadas do Windows.</p></div><div><h4>O que eu fiz</h4><p>Ingestão em Python em 3 passos (extrai por watermark, confere schema, grava com upsert e reconcilia contagem e soma). Bronze, Silver e Gold com dbt e dois portões de teste. Airflow em Linux. API em FastAPI na Azure para o Radar de Carteira. Deploy pelo GitHub Actions.</p></div>
+<div class="y-m-2"><div><h4>Contexto</h4><p>Distribuidora B2B sem time de dados. Uma consultoria terceirizada custava R$ 7 mil por mês e as cargas rodavam em Tarefas Agendadas do Windows.</p></div><div><h4>O que eu fiz</h4><p>Ingestão em Python em 3 passos (extrai por watermark, confere schema, grava com upsert e reconcilia contagem e soma). Bronze, Silver e Gold com dbt e dois portões de teste. Airflow com Docker em Linux. API em FastAPI na Azure para o Radar de Carteira. Deploy pelo GitHub Actions.</p></div>
 <div><h4>Alternativa descartada</h4><p>Também descartado: Data Vault. Cada consulta viraria 4 a 5 joins; SCD2 pontual dá o histórico que interessa.</p></div><div><h4>Incidente: INC-03 · Três dias de base parada com tudo verde</h4><p>A tarefa só olhava o código de saída; a carga falhava por dentro e terminava com 0. Correção: log de execução com status, alerta de atraso por tabela com prazo às 8h e migração para o Airflow.</p><p><b>Lição:</b> Sucesso do processo não é sucesso do dado.</p></div></div>
 <p class="y-m-leia"><b>Leia o diagrama assim:</b> Esquerda para direita: fontes, ingestão em 3 passos, Bronze, Silver e Gold, depois API e painéis. Tracejado cinza é o Airflow; tracejado laranja é leitura SQL.</p>
 </details>
