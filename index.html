@@ -729,7 +729,6 @@ frota: {
     {id:"mrt",x:760,y:672,w:360,h:86,cls:"gold",t:"marts",s:"incremental por mês|município · nacional com specs",d:"mart_frota_municipio (marca × modelo_base × ano × UF × município × mês, protegido contra --full-refresh) e mart_consolidada (nacional, com specs). delete+insert no Postgres, insert_overwrite por partição no BigQuery.",src:"dbt/models/marts · macros/config_mart_mensal.sql"},
     {id:"test",x:847,y:780,w:186,h:36,cls:"pilldark",t:"dbt test",d:"15 testes de dado e 2 unit tests: not null, faixas, grão único, todo mês do raw nos marts, cobertura de combustível ≥ 70% e de-para sem colisão. Roda depois do dbt run: falha fica visível, mas não impede a leitura do mart.",src:"dbt/models/*.yml · dbt/tests · DAG"},
     {id:"sql",x:1188,y:320,w:194,h:84,t:"SQL",s:"mart_consolidada",d:"Consumo hoje: consulta SQL direta nos marts. Não há dashboard nem API sobre eles neste repositório.",src:"README"},
-    {id:"dash",x:1188,y:450,w:194,h:100,t:"Frota & Pneus",s:"em produção na GP|frota por município|medidas de pneu",d:"App em produção dentro da GP Corp BR para o time comercial: frota de veículos leves por município, cruzada com as medidas de pneu do catálogo da empresa. Lê os marts deste pipeline.",src:"Confirmado pelo autor em 18/11/2026 · README do Frota & Pneus"},
     {id:"bq",x:1470,y:330,w:390,h:130,t:"BigQuery",s:"mesmos modelos dbt|partição mensal · cluster por marca|97% menos bytes num mês (estimado)",d:"Alvo alternativo com o mesmo contrato: tudo texto, delete do mês, append em load jobs. Rodado de verdade num projeto Sandbox: as views batem linha a linha com o Postgres. O Sandbox expira partição com mais de 60 dias e não aceita DELETE.",src:"pipeline/load_bq.py · docs/bigquery.md"},
     {id:"ci",x:40,y:950,w:380,h:64,t:"GitHub Actions",s:"ruff · mypy · pytest · dbt na amostra",d:"A cada push e PR: lint, formato, tipos, pytest com o conversor Spark (Java 17), pipeline completo na amostra de 75 mil linhas contra um Postgres 16 de serviço, e dbt parse --target bq.",src:".github/workflows/ci.yml · Makefile"},
     {id:"log",x:450,y:950,w:380,h:64,t:"logging",s:"linhas por mês · ErroPipeline → exit 1",d:"Log com contagem de linhas e até 5 exemplos de linha torta. Falha esperada mostra só a mensagem e sai com 1; erro inesperado mantém o traceback.",src:"pipeline/cli.py · erros.py"},
@@ -742,7 +741,7 @@ frota: {
     {k:"pq>raw",st:"orange",d:"M616,598 H687 V362 H758"},{k:"fc>raw",st:"orange",d:"M616,704 H700 V385 H758"},
     {k:"raw>run",st:"dark",d:"M940,404 V414"},{k:"run>stg",st:"dark",d:"M940,452 V462"},{k:"stg>int",st:"dark",d:"M940,550 V566"},
     {k:"int>mrt",st:"dark",d:"M940,654 V670"},{k:"mrt>test",st:"dark",d:"M940,758 V778"},
-    {k:"mrt>sql",st:"sql",d:"M1120,716 H1155 V362 H1186"},{k:"mrt>dash",st:"sql",d:"M1120,730 H1160 V500 H1186"},
+    {k:"mrt>sql",st:"sql",d:"M1120,716 H1155 V362 H1186"},
     {k:"pq>bq",st:"dark",d:"M616,580 H645 V232 H1665 V328"},
     {k:"af>dl",st:"airflow",d:"M494,201 V318"},{k:"af>run",st:"airflow",d:"M1146,201 V434 H1057"},{k:"af>test",st:"airflow",d:"M1146,201 V798 H1035"},
     {k:"spark>rej",st:"fail",d:"M372,480 H362 V800 H370"},{k:"rej>log",st:"fail",d:"M494,838 V900 H640 V948"},
@@ -757,7 +756,7 @@ frota: {
     {t:"FONTES PÚBLICAS",ids:["sen","fipe"],cols:2,fill:"--card"},
     {t:"INGESTÃO · PYTHON E PYSPARK",ids:["dl","spark","pq","fc","rej"],fill:"--panel"},
     {t:"BANCO + DBT · POSTGRESQL 16",ids:["raw","run","stg","int","mrt","test"],fill:"--panel"},
-    {t:"CONSUMO",ids:["sql","dash"],cols:2,fill:"--card"},
+    {t:"CONSUMO",ids:["sql"],fill:"--card"},
     {t:"ALVO ALTERNATIVO · BIGQUERY",ids:["bq"],fill:"--cloud"},
     {t:"OBSERVABILIDADE E CI",ids:["ci","log","red","alert"],cols:2,fill:"--panel"},
   ],
@@ -767,7 +766,7 @@ frota: {
     if (r < .12) return ["sen>dl","dl>spark","spark>pq","pq>bq"];
     if (r < .2) return ["mrt>test"];
     const head = Math.random() < .78 ? ["sen>dl","dl>spark","spark>pq","pq>raw"] : ["fipe>fc","fc>raw"];
-    return [...head,"raw>run","run>stg","stg>int","int>mrt", Math.random() < .8 ? "mrt>sql" : "mrt>dash"];
+    return [...head,"raw>run","run>stg","stg>int","int>mrt","mrt>sql"];
   },
   scen:{
     normal:{name:"Carga mensal normal",steps:[
