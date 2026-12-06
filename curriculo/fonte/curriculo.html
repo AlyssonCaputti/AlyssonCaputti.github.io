@@ -109,7 +109,7 @@
 
   <div class="projeto"><b>frota-brasil-pipeline</b> | <i>Python, PySpark, dbt, Airflow, BigQuery (GCP), Parquet, Docker</i></div>
   <ul>
-    <li>Converti a frota nacional (22,4 milhões de linhas por mês) de TXT para <b>Parquet</b> com <b>PySpark</b>, 18x menor. A carga é <b>idempotente</b> por mês, com <b>backfill</b> mês a mês e DAG mensal no <b>Airflow</b>. No <b>BigQuery</b>, <b>particionamento</b> e <b>clustering</b> cortaram 97% dos bytes lidos na consulta de um mês (US$ 3.457 para US$ 96 por mês, projetado).</li>
+    <li>Converti a frota nacional (22,4 milhões de linhas por mês) de TXT para <b>Parquet</b> com <b>PySpark</b>, 18x menor. A carga é <b>idempotente</b> por mês, com <b>backfill</b> mês a mês e DAG mensal no <b>Airflow</b>. No <b>BigQuery</b>, estimei no Parquet que o <b>particionamento</b> mensal corta 97% dos bytes da consulta de um mês (US$ 3.457 para US$ 96 por mês, projetado).</li>
   </ul>
 
   <div class="projeto"><b>FIELDWISE</b> (NASA Space Apps Challenge 2026) | <i>Python, Next.js</i></div>
