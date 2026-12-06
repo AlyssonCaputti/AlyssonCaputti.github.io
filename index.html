@@ -473,7 +473,7 @@
 <span><i class="ln fail"></i>falha</span>
 <span><i class="bx"></i>feito</span>
 <span><i class="bx plano"></i>plano</span>
-<span><i class="bx confirmar"></i>a confirmar</span>
+<span><i class="bx confirmar"></i>só no código</span>
 </div>
 <div class="docs" id="sDocs"></div>
 </div>
@@ -484,7 +484,6 @@
 <aside class="inspector" id="orqInsp"></aside>
 </div>
 <div class="notes" id="sNotes" hidden></div>
-<footer id="sFoot" hidden></footer>
 </section>
 </div>
 </div>
@@ -572,7 +571,7 @@ const SYSTEMS = {
 // ---------------------------------------------------------------- HUB
 hub: {
   label:"Hub de Dados comercial", prod:true, meta:"em produção · GP Corp BR", blurb:"ERP, CRM, e-commerce e tráfego até a fila diária de cada vendedor.",
-  eyebrow:"Sistema principal · empregador (anonimizado) · em produção",
+  eyebrow:"Sistema principal · empregador · em produção",
   title:"Hub de Dados · Arquitetura Medallion",
   lede:"Pipeline em produção numa distribuidora B2B. Une ERP, CRM, e-commerce, tráfego do site e parceiros em camadas Bronze, Silver e Gold e entrega a fila diária de cada vendedor e os dashboards.",
   prodTag:"EM PRODUÇÃO", ring:"radar>router", vb:"8 60 1904 945",
@@ -594,12 +593,12 @@ hub: {
     {id:"ga",x:36,y:602,w:193,h:83,t:"GA4",s:"tráfego do site",d:"Sessões e origem de tráfego, para os dashboards de marketing.",src:"Desenho"},
     {id:"ext",x:36,y:700,w:193,h:83,t:"Fontes externas",s:"parceiros",d:"Bases de parceiros entregues por arquivo.",src:"Desenho"},
     {id:"af",x:355,y:135,w:795,h:66,t:"Apache Airflow",s:"agenda ingestão e dbt · retry e alerta por e-mail se falhar de novo",d:"Dispara a ingestão e roda o dbt. Cadências de 5 min, 30 min e diária, geradas por configuração, mais a full de madrugada. Retry automático; falhou de novo, e-mail. Substituiu 4 Tarefas Agendadas do Windows (ADR-007).",src:"Desenho · CV · ADR-007"},
-        {id:"i1",x:373,y:333,w:208,h:100,t:"1 Extrai",s:"watermark + janela|de sobreposição|full de madrugada",d:"Incremental por watermark ao longo do dia, com janela de sobreposição: a carga volta um pouco antes do último watermark para pegar registro atualizado na origem com atraso. Full de tudo de madrugada.",src:"Desenho · post · confirmado pelo autor em 16/11/2026"},
+        {id:"i1",x:373,y:333,w:208,h:100,t:"1 Extrai",s:"watermark + janela|de sobreposição|full de madrugada",d:"Incremental por watermark ao longo do dia, com janela de sobreposição: a carga volta um pouco antes do último watermark para pegar registro atualizado na origem com atraso. Full de tudo de madrugada.",src:"Desenho · post"},
     {id:"i2",x:373,y:480,w:208,h:100,t:"2 Confere schema",s:"encoding e tipos; avisa|desvios, não descarta",d:"Confere encoding e tipos. Desvio de schema gera aviso e não descarta dado: quem segura a promoção são os testes do dbt.",src:"Desenho · post"},
-    {id:"i3",x:373,y:627,w:208,h:100,t:"3 Grava e reconcilia",s:"upsert por PK|confere contagem e soma",d:"Upsert pela chave primária: reprocessar não duplica. A reconciliação confere a contagem de linhas e a soma das colunas de valor entre a origem e a Bronze, e entre Bronze e Silver. A ingestão grava só na Bronze. O sap-mysql-etl mostra a versão anterior dessa ingestão, com 257 testes sem banco e sem rede.",src:"Desenho · post · confirmado pelo autor em 16/11/2026"},
-    {id:"bronze",x:734,y:333,w:342,h:100,cls:"bronze",t:"Bronze",s:"bruto, como veio da fonte|acesso só do pipeline · retenção",d:"Bruto, como veio da fonte, sem regra de negócio. Como guarda dado pessoal sem máscara, só a conta de serviço do pipeline acessa, e o dado bruto tem prazo de retenção definido. É de onde a Silver se reconstrói.",src:"Desenho · post · confirmado pelo autor em 16/11/2026"},
+    {id:"i3",x:373,y:627,w:208,h:100,t:"3 Grava e reconcilia",s:"upsert por PK|confere contagem e soma",d:"Upsert pela chave primária: reprocessar não duplica. A reconciliação confere a contagem de linhas e a soma das colunas de valor entre a origem e a Bronze, e entre Bronze e Silver. A ingestão grava só na Bronze. O sap-mysql-etl mostra a versão anterior dessa ingestão, com 257 testes sem banco e sem rede.",src:"Desenho · post"},
+    {id:"bronze",x:734,y:333,w:342,h:100,cls:"bronze",t:"Bronze",s:"bruto, como veio da fonte|acesso só do pipeline · retenção",d:"Bruto, como veio da fonte, sem regra de negócio. Como guarda dado pessoal sem máscara, só a conta de serviço do pipeline acessa, e o dado bruto tem prazo de retenção definido. É de onde a Silver se reconstrói.",src:"Desenho · post"},
     {id:"g1",x:812,y:459,w:186,h:34,cls:"pill",t:"dbt run + test",d:"dbt run + test entre Bronze e Silver. Teste que falha bloqueia a promoção: a Silver anterior continua valendo.",src:"Desenho · post"},
-    {id:"silver",x:734,y:520,w:342,h:100,cls:"silver",t:"Silver",s:"limpo, tipado, deduplicado|PII mascarada · flag de excluído",d:"Limpo, tipado, deduplicado, em fatos e dimensões. Dados pessoais mascarados para a LGPD. Registro apagado na origem não some: ganha flag de excluído com a data, e o Radar deixa de mostrá-lo.",src:"Desenho · post · confirmado pelo autor em 16/11/2026"},
+    {id:"silver",x:734,y:520,w:342,h:100,cls:"silver",t:"Silver",s:"limpo, tipado, deduplicado|PII mascarada · flag de excluído",d:"Limpo, tipado, deduplicado, em fatos e dimensões. Dados pessoais mascarados para a LGPD. Registro apagado na origem não some: ganha flag de excluído com a data, e o Radar deixa de mostrá-lo.",src:"Desenho · post"},
     {id:"g2",x:812,y:646,w:186,h:34,cls:"pilldark",t:"dbt run + test",d:"dbt run + test entre Silver e Gold. Teste que falha bloqueia a promoção: a Gold anterior continua servindo.",src:"Desenho · post"},
     {id:"gold",x:734,y:706,w:342,h:100,cls:"gold",t:"Gold",s:"modelado para o negócio|carteira, vendas, forecast",d:"Modelado para o negócio: carteira, vendas e forecast, em star schema Kimball com ROI, LTV e CAC. Publicada de forma atômica (tabela sombra + RENAME TABLE).",src:"Desenho · CV"},
     {id:"proc",x:734,y:853,w:342,h:97,t:"Processamento no banco",s:"MySQL · Postgres|o dbt executa as transformações aqui",d:"O dbt roda dentro do banco: as transformações acontecem no MySQL e no PostgreSQL, sem mover dado para fora.",src:"Desenho · post"},
@@ -694,7 +693,6 @@ hub: {
     return {pos:h => hx(h), period:24, speed:0.8, start:6};
   },
   notes:[["Idempotência","Upsert pela chave primária e incremental por watermark. Reprocessar não duplica, e a contagem é conferida antes de seguir."],["Schema drift","A origem mudou de layout 4 vezes em dois meses. A ingestão avisa o desvio e não descarta dado; quem segura a promoção é o dbt run + test entre as camadas."],["Regra de acesso","O Router valida sessão e perfil e o Service filtra pela carteira: cada vendedor só vê a própria fila. O BI lê Silver e Gold com usuário somente leitura."],["Escala de uma máquina","~130 MB por rodada, 288 rodadas por dia. Spark custaria mais para subir do que para processar."]],
-  foot:"Desenho reproduzido da arquitetura publicada pelo autor (nov/2026). Detalhes: plano de arquitetura e ADR-007 (21/09/2026). Código fechado.",
 },
 
 // ---------------------------------------------------------------- FROTA
@@ -718,7 +716,7 @@ frota: {
   nodes:[
     {id:"sen",x:36,y:320,w:193,h:84,t:"SENATRAN",s:"CKAN · ZIP mensal",d:"Dump de frota por UF, município, marca/modelo e ano. ~1,1 GB de TXT por mês, 22,4 milhões de linhas e 133,8 milhões de veículos em abril/2026. A URL muda todo mês e é resolvida pelo package_show do CKAN.",src:"docs/sources.md · README"},
     {id:"fipe",x:36,y:666,w:193,h:76,t:"FIPE",s:"API parallelum",d:"Catálogo de carros: marca, modelo e versão. Motor, combustível e potência só existem dentro do nome da versão, e saem por regex no staging.",src:"docs/sources.md · fipe_client.py"},
-    {id:"af",x:355,y:135,w:780,h:66,t:"Apache Airflow · DAG frota_brasil",s:"dia 15 às 06h · último mês do CKAN · retry 2× 10 min · catchup=False",d:"ultimo_mes → baixar → carregar_frota; preparar_banco → carregar_frota e carregar_fipe → dbt_run (só o mês) → dbt_test. O dbt roda por BashOperator. Sem alerta ou SLA configurados. Se já rodou agendada ou só por trigger manual: a confirmar.",src:"airflow/dags/frota_brasil_dag.py"},
+    {id:"af",x:355,y:135,w:780,h:66,t:"Apache Airflow · DAG frota_brasil",s:"dia 15 às 06h · último mês do CKAN · retry 2× 10 min · catchup=False",d:"ultimo_mes → baixar → carregar_frota; preparar_banco → carregar_frota e carregar_fipe → dbt_run (só o mês) → dbt_test. O dbt roda por BashOperator. Sem alerta ou SLA configurados.",src:"airflow/dags/frota_brasil_dag.py"},
     {id:"dl",x:372,y:320,w:244,h:84,t:"1 Download",s:"CKAN · Range · backoff",d:"Pergunta ao CKAN os meses publicados, baixa o ZIP e descompacta. Da 2a tentativa em diante retoma com Range a partir do que já está em disco (6 tentativas, 15 s × 2ⁿ). Zip sem TXT (anos antes de 2020) aborta.",src:"pipeline/download_senatran.py"},
     {id:"spark",x:372,y:428,w:244,h:102,t:"2 Converte",s:"PySpark: TXT → Parquet|aborta acima de 0,5%|de linhas tortas",d:"Conversão em paralelo (local[*]) para um caminho .tmp, com strip. Conta o que foi gravado contra as linhas do texto e aborta acima de 0,5% de linhas tortas. Só troca o destino no fim. pyarrow é o fallback sem JVM.",src:"pipeline/to_parquet_spark.py · arquivos.py"},
     {id:"pq",x:372,y:554,w:244,h:88,t:"3 Parquet",s:"zstd · cópia fria|7,80 GB → 0,43 GB",d:"Cópia fria de cada mês em disco. 7 meses de 2026: 7,80 GB de TXT viram 0,43 GB. É de onde se recarrega o raw e o BigQuery.",src:"README · docs/decisions.md"},
@@ -800,7 +798,7 @@ frota: {
       ["test","mrt>test","Um teste do dbt falha.",1],["red","test>red","dbt_test vermelho. O mart com o mês novo já está legível.",1],
       ["alert","red>alert","Ninguém é avisado: alerta é proposto, não existe. Se a queda for só de volume, o teste de cobertura nem falha (INC-01).",1]]},
   },
-  orq:`<span class="tag">IMPLEMENTADO</span><h3>Uma execução por mês</h3><p>A DAG roda num dia fixo (FROTA_CRON, padrão dia 15 às 06h) e pergunta ao CKAN qual é o último mês publicado. Não deduz o mês pela data, porque o SENATRAN publica com atraso variável.</p><p>Carrega só aquele mês e roda o dbt só para ele. Rodar de novo refaz o mesmo mês sem duplicar. Retry: 2 tentativas, 10 minutos de intervalo.</p><p class="hint">catchup=False: meses antigos entram pelo make backfill, um mês por vez no raw, para o disco não passar de um mês.</p><span class="src">Se a DAG já rodou agendada ou só por trigger manual: a confirmar.</span>`,
+  orq:`<span class="tag">IMPLEMENTADO</span><h3>Uma execução por mês</h3><p>A DAG roda num dia fixo (FROTA_CRON, padrão dia 15 às 06h) e pergunta ao CKAN qual é o último mês publicado. Não deduz o mês pela data, porque o SENATRAN publica com atraso variável.</p><p>Carrega só aquele mês e roda o dbt só para ele. Rodar de novo refaz o mesmo mês sem duplicar. Retry: 2 tentativas, 10 minutos de intervalo.</p><p class="hint">catchup=False: meses antigos entram pelo make backfill, um mês por vez no raw, para o disco não passar de um mês.</p><span class="src">Fonte: airflow/dags/frota_brasil_dag.py</span>`,
   lanes(L){
     const X0 = 170, X1 = 970, hx = d => X0 + (X1-X0)*(d-1)/30;
     [1,5,10,15,20,25,31].forEach(d => { L("line",{class:"grid",x1:hx(d),x2:hx(d),y1:40,y2:240}); L("text",{x:hx(d),y:268,"text-anchor":"middle"}).textContent = "dia " + d; });
@@ -812,7 +810,6 @@ frota: {
     return {pos:d => hx(1 + d), period:30, speed:1.2, start:0};
   },
   notes:[["Idempotência","Um mês é a unidade: delete do mes_referencia e COPY numa transação, marts com unique_key = mes_referencia. Reprocessar não duplica, e uma falha devolve o mês antigo inteiro."],["Layout novo na origem","Acima de 0,5% de linhas com número de campos errado, a conversão e a carga abortam. O Parquet é gravado num .tmp e só troca no fim: um arquivo bom nunca vira lixo."],["Custo antes de implantar","Partição mensal e cluster por marca no BigQuery, estimados sobre o Parquet real com 36 meses projetados: a partição corta 97% dos bytes numa consulta de um mês. Projeção de US$ 3.457 para US$ 96 por mês atrás de um dashboard."],["Spark medido, não presumido","20 a 30 s em local[*] contra 105 s do pyarrow, no mesmo mês. Em duas CPUs a JVM come o ganho. O pyarrow fica de fallback."]],
-  foot:"Fontes: código e docs do repositório github.com/AlyssonCaputti/frota-brasil-pipeline (lidos em 16/11/2026) e mensagens de commit. Números medidos pelo autor em abril/2026.",
 },
 
 // ---------------------------------------------------------------- DATA INTELLIGENCE HUB
@@ -851,11 +848,11 @@ dih: {
     {id:"pub",x:1148,y:320,w:264,h:130,t:"PostgreSQL 17",s:"COPY → api_staging|contagem Gold = Postgres|troca de schema: 0,48 s",d:"COPY de cada tabela para api_staging, chaves e índices depois da carga, ANALYZE, contagem Gold = Postgres e troca de schema numa transação com lock_timeout. No Paraná: troca em 0,48 s.",src:"publish/carga.py · SDD §12.1"},
     {id:"api",x:1508,y:320,w:354,h:90,t:"FastAPI",s:"/v1 · 26 caminhos|p95 ≤ 110 ms (base PR)",d:"Chave por header guardada como HMAC com pepper, token bucket por chave e por IP, cursor assinado, Problem Details, ETag. Nas 25 medições do bench, todas dentro da meta de p95, com o maior em 110 ms (base PR). Rotas de análise e mapa ainda sem latência medida.",src:"api/*.py · ADR-016 · SDD §12.1"},
     {id:"web",x:1508,y:440,w:354,h:84,t:"Front",s:"React · MapLibre",d:"Exploração por mapa com deck.gl, painéis e análise por recorte. Versão 1.1.0-demo: roda com dados fictícios ou contra a API real.",src:"web/package.json · ADR-011"},
-    {id:"graf",x:1508,y:554,w:354,h:84,st:"confirmar",t:"Grafana",s:"Prometheus",d:"Prometheus e Grafana no Compose, com o datasource provisionado. Se existe um dashboard salvo, ainda é preciso confirmar.",src:"docker-compose.yml · docker/grafana"},
+    {id:"graf",x:1508,y:554,w:354,h:84,st:"confirmar",t:"Grafana",s:"Prometheus",d:"Prometheus e Grafana no Compose, com o datasource provisionado.",src:"docker-compose.yml · docker/grafana"},
     {id:"ops",x:40,y:950,w:420,h:64,t:"schema ops",s:"execução · contagem · qualidade",d:"Registro de cada execução com run_id, git_sha e versão; arquivos com sha256; contagem de entrada, rejeitados e saída por etapa; resultado de cada checagem. Sem banco, vai para JSON Lines e é importado depois.",src:"migrations/0001 · ADR-013"},
     {id:"met",x:500,y:950,w:420,h:64,t:"Métricas",s:"Prometheus · auditoria",d:"Latência por rota-template, pool do banco, bloqueios de rate limit e falhas de autenticação. Um log JSON por requisição, só com os nomes dos parâmetros.",src:"api/metricas.py · ADR-016"},
     {id:"alert",x:960,y:950,w:420,h:64,t:"Alerta",s:"JSONL local",d:"Falha de tarefa vira evento execucao_falhou num arquivo local, com tarefa, tentativa, link do log e o impacto: o dado publicado continua o anterior. Não há e-mail nem chat.",src:"airflow/dags/_comum.py"},
-    {id:"ci",x:1420,y:950,w:420,h:64,st:"plano",t:"CI",s:"pendente: não há workflow",d:"Pendente: não há workflow no repositório. Hoje a qualidade roda local, com ruff, mypy strict, pre-commit com detect-secrets e 370 testes coletados pelo pytest (execução a confirmar).",src:"pyproject.toml · .pre-commit-config.yaml"},
+    {id:"ci",x:1420,y:950,w:420,h:64,st:"plano",t:"CI",s:"pendente: não há workflow",d:"Pendente: não há workflow no repositório. Hoje a qualidade roda local, com ruff, mypy strict, pre-commit com detect-secrets e 370 testes coletados pelo pytest.",src:"pyproject.toml · .pre-commit-config.yaml"},
   ],
   edges:[
     {k:"rf>i1",st:"dark",d:"M229,362 H370"},{k:"ibge>i1",st:"dark",d:"M229,474 H300 V362 H370"},{k:"tes>i1",st:"dark",d:"M229,586 H300 V362 H370"},
@@ -911,23 +908,21 @@ dih: {
       ["p2","gold>p2","unicidade_cnpj falha: há CNPJ repetido.",1],
       ["alert","p2>alert","O publish se recusa: o último gate não terminou ok. A API continua com a competência anterior.",1]]},
   },
-  orq:`<span class="tag confirmar">NO CÓDIGO · EXECUÇÃO A CONFIRMAR</span><h3>Seis DAGs finas</h3><p>Cada tarefa chama a CLI hub como subprocesso. A DAG do cadastro roda todo dia e encerra em skip quando a fonte não publicou competência nova. Território e indicadores, ao terminar, disparam a republicação da Gold por Assets.</p><p>Erro de dado, de parâmetro ou comando indisponível falha sem retry. O resto tem 3 tentativas com backoff exponencial. O gate nunca repete: erro de qualidade não se resolve tentando de novo.</p><p class="hint">As medições foram feitas chamando a CLI direto. Uma competência levou cerca de 1 h do download à Gold do Paraná, contra um teto de 6 h.</p><span class="src">Fonte: airflow/dags/*.py · SDD §12.1</span>`,
+  orq:`<span class="tag confirmar">NO CÓDIGO · SEM REGISTRO DE EXECUÇÃO</span><h3>Seis DAGs finas</h3><p>Cada tarefa chama a CLI hub como subprocesso. A DAG do cadastro roda todo dia e encerra em skip quando a fonte não publicou competência nova. Território e indicadores, ao terminar, disparam a republicação da Gold por Assets.</p><p>Erro de dado, de parâmetro ou comando indisponível falha sem retry. O resto tem 3 tentativas com backoff exponencial. O gate nunca repete: erro de qualidade não se resolve tentando de novo.</p><p class="hint">As medições foram feitas chamando a CLI direto. Uma competência levou cerca de 1 h do download à Gold do Paraná, contra um teto de 6 h.</p><span class="src">Fonte: airflow/dags/*.py · SDD §12.1</span>`,
   lanes(L){
     const X0 = 170, X1 = 970, hx = h => X0 + (X1-X0)*h/24;
     for (let h = 0; h <= 24; h += 3) { L("line",{class:"grid",x1:hx(h),x2:hx(h),y1:40,y2:250}); L("text",{x:hx(h),y:272,"text-anchor":"middle"}).textContent = String(h).padStart(2,"0")+"h UTC"; }
     [{n:"cadastro",s:"@daily · skip sem novidade",y:60},{n:"gold_republicar",s:"por Assets",y:102},{n:"indicadores",s:"@weekly",y:144},{n:"territorio · equivalencia",s:"@monthly",y:186},{n:"manutencao",s:"@weekly",y:228}].forEach(l => { L("text",{class:"lname",x:12,y:l.y+2}).textContent = l.n; L("text",{x:12,y:l.y+17}).textContent = l.s; });
     L("rect",{class:"tick",x:hx(0),y:48,width:3,height:22}); L("rect",{class:"run",x:hx(0)+4,y:48,width:hx(1)-hx(0),height:22,rx:3});
     L("text",{x:hx(1)+10,y:63}).textContent = "dia de competência nova: ~1 h medida até a Gold PR";
-    L("rect",{class:"conf",x:hx(1.5),y:90,width:hx(2.5)-hx(1.5),height:22,rx:3}); L("text",{x:hx(2.5)+10,y:105}).textContent = "só quando território ou indicadores publicam (duração a confirmar)";
+    L("rect",{class:"conf",x:hx(1.5),y:90,width:hx(2.5)-hx(1.5),height:22,rx:3}); L("text",{x:hx(2.5)+10,y:105}).textContent = "só quando território ou indicadores publicam";
     [144,186,228].forEach(y => { L("rect",{class:"tick",x:hx(0),y:y-12,width:3,height:22}); L("text",{x:hx(0)+12,y:y+3}).textContent = "00h no dia da agenda"; });
     return {pos:h => hx(h), period:24, speed:0.8, start:6, y2:250};
   },
   notes:[["Idempotência","Bronze versionada por sha256, partição escrita em temporário e trocada por rename, destino fixo por competência. Reexecutar dá o mesmo conteúdo na Gold, e há teste para isso."],["Contrato de layout","Arquivo sem cabeçalho, em latin-1, lido por posição a partir de um YAML versionado. Número de colunas errado é a detecção de mudança de layout."],["Publicação atômica","Carga em api_staging, contagem Gold contra Postgres e troca de schema numa transação: 0,48 s. Se algo falha antes, a API segue com a competência anterior."],["Escala de uma máquina","73,8 milhões de estabelecimentos em streaming com Polars, numa máquina de 16 GB. Spark só entra se uma competência passar de 6 h."]],
-  foot:"Fontes: código do projeto (commit de 09/11/2026), SDD da V1 com medições de 04 e 05/11/2026, ADR-001 a ADR-018. Números de Gold e API são da base do Paraná; a Gold nacional ainda não foi medida.",
 },
 
 // ---------------------------------------------------------------- MAPA COMPLETO DA PLATAFORMA
-// Fonte: hub-dados/evidencias/mapa-de-dados-2026-11-18.md e .png (RECONSTRUÍDO) + CV de 18/11/2026.
 mapa: {
   label:"Plataforma de dados · mapa completo", prod:true, meta:"em produção · GP Corp BR", blurb:"Seis fontes, um MySQL na VPS, Hub com login e níveis de acesso e 14 painéis.",
   eyebrow:"Visão completa · empregador · em produção",
@@ -953,7 +948,7 @@ mapa: {
     {id:"csv",x:36,y:710,w:193,h:64,t:"CSVs",s:"marketing · carteiras",d:"CSVs do marketing e planilha de carteiras: pedidos sugeridos, portfólio, preço por região e blacklist. Chegam quando há base nova.",src:"Mapa de dados · 18/11/2026"},
     {id:"sen",x:36,y:806,w:193,h:64,t:"SENATRAN",s:"frota por município",d:"Base de frota do SENATRAN, usada com o catálogo de pneus. É a fonte da carga de frota que ainda está em construção.",src:"Mapa de dados · 18/11/2026"},
     {id:"ibge",x:36,y:882,w:193,h:64,t:"IBGE",s:"dados por município",d:"Dados do IBGE que o Portal do Vendedor cruza com a frota e o catálogo de pneus.",src:"Mapa de dados · 18/11/2026"},
-    {id:"af",x:300,y:135,w:700,h:66,t:"Agendamento · Apache Airflow",s:"custo e estoque 5 min · faturamento 30 min · diária 10:10",d:"O Airflow, em Docker, agenda o ETL SAP: custo e estoque a cada 5 min, faturamento a cada 30 min, carga diária às 10:10 e e-mail de resumo às 11h. DAGs geradas por configuração, retry automático e alerta por e-mail se falhar de novo. Se GA4, Octadesk e Wake também passam pelo Airflow: a confirmar.",src:"Mapa de dados · 18/11/2026 · CV"},
+    {id:"af",x:300,y:135,w:700,h:66,t:"Agendamento · Apache Airflow",s:"custo e estoque 5 min · faturamento 30 min · diária 10:10",d:"O Airflow, em Docker, agenda o ETL SAP: custo e estoque a cada 5 min, faturamento a cada 30 min, carga diária às 10:10 e e-mail de resumo às 11h. DAGs geradas por configuração, retry automático e alerta por e-mail se falhar de novo.",src:"Mapa de dados · 18/11/2026 · CV"},
     {id:"etl",x:318,y:330,w:224,h:140,t:"ETL SAP → VPS",s:"custo e estoque 5 min|faturamento 30 min|diária 10:10|e-mail de resumo 11h",d:"Leva as exportações do SAP e as planilhas manuais para o banco da VPS. É o caminho principal: o Hub inteiro depende dele. Em Python, com 4 estratégias de carga (replace, truncate, date_range, upsert) e publicação atômica com RENAME TABLE. A ingestão está desenhada em detalhe no Hub de Dados.",src:"Mapa de dados · 18/11/2026 · CV"},
     {id:"ga4s",x:318,y:482,w:224,h:64,t:"Sync GA4",s:"1x/dia · dia anterior",d:"Uma vez por dia, puxa do GA4 os acessos do dia anterior.",src:"Mapa de dados · 18/11/2026"},
     {id:"octs",x:318,y:558,w:224,h:64,t:"Sync Octadesk",s:"1x/dia",d:"Uma vez por dia: conversas de atendimento, CSAT e clientes qualificados.",src:"Mapa de dados · 18/11/2026"},
@@ -962,8 +957,8 @@ mapa: {
     {id:"frotaetl",x:318,y:806,w:224,h:64,st:"plano",t:"Frota ETL",s:"em construção",d:"Vai tratar a frota do SENATRAN em camadas (bronze, prata, ouro) e publicar no banco frotas. Ainda não roda. No futuro alimenta o Portal do Vendedor e o Hub.",src:"Mapa de dados · 18/11/2026"},
     {id:"log",x:318,y:890,w:224,h:64,t:"LOG do ETL",s:"lido pelo Vigia ETL",d:"Cada execução do ETL deixa registro no LOG. O painel Vigia ETL lê esse LOG para mostrar se a carga diária funcionou. O e-mail de resumo sai às 11h.",src:"Mapa de dados · 18/11/2026"},
     {id:"banco",x:620,y:330,w:360,h:130,t:"MySQL principal",s:"o banco do marketing|SAP · preços · marketing|garantia · tabelas do Hub",d:"Banco principal na VPS: tudo que o Hub mostra sai daqui. Base do SAP (faturamento, clientes, itens, custo, estoque), preços e promoções, marketing (leads, custos, agência, GA4, Octadesk, Wake), garantia, frota e as tabelas do próprio Hub (logins, carteiras, Radar, Retomada, CRM, acessos).",src:"Mapa de dados · 18/11/2026"},
-    {id:"bronze",x:620,y:480,w:360,h:64,cls:"bronze",t:"bronze",s:"como veio da origem",d:"O dbt organiza o warehouse em camadas (medallion) a partir das tabelas que o ETL SAP carrega. Na bronze, o dado como veio da origem.",src:"Mapa de dados · confirmado pelo autor em 18/11/2026"},
-    {id:"p1",x:707,y:554,w:186,h:32,cls:"pill",t:"dbt run + test",d:"O dbt promove bronze para silver, com teste entre as camadas, como no desenho do Hub de Dados. Quem dispara o dbt nesta parte: a confirmar.",src:"Desenho do Hub · mapa de dados"},
+    {id:"bronze",x:620,y:480,w:360,h:64,cls:"bronze",t:"bronze",s:"como veio da origem",d:"O dbt organiza o warehouse em camadas (medallion) a partir das tabelas que o ETL SAP carrega. Na bronze, o dado como veio da origem.",src:"Mapa de dados"},
+    {id:"p1",x:707,y:554,w:186,h:32,cls:"pill",t:"dbt run + test",d:"O dbt promove bronze para silver, com teste entre as camadas, como no desenho do Hub de Dados.",src:"Desenho do Hub · mapa de dados"},
     {id:"silver",x:620,y:596,w:360,h:64,cls:"silver",t:"silver",s:"limpo e tipado",d:"Limpo, tipado e deduplicado, com dados pessoais mascarados (LGPD).",src:"Mapa de dados · 18/11/2026"},
     {id:"p2",x:707,y:670,w:186,h:32,cls:"pilldark",t:"dbt run + test",d:"O dbt promove silver para gold, com teste entre as camadas.",src:"Desenho do Hub · mapa de dados"},
     {id:"gold",x:620,y:712,w:360,h:64,cls:"gold",t:"gold",s:"pronto para análise",d:"Star schema Kimball, com fatos e dimensões prontos para análise e métricas como ROI, LTV e CAC. Documentação e lineage no dbt docs.",src:"Mapa de dados · 18/11/2026"},
@@ -976,7 +971,7 @@ mapa: {
     {id:"mkt",x:1420,y:442,w:450,h:100,t:"Marketing",s:"Marketing · agência parceira|Etiqueta Inmetro",d:"Marketing: faturamento, clientes, leads, LTV, CAC e retorno por canal. Painel da agência parceira: cadastros, compras e campanhas. Etiqueta Inmetro: etiqueta e ficha técnica dos pneus.",src:"Mapa de dados · 18/11/2026"},
     {id:"b2b",x:1420,y:554,w:450,h:100,t:"B2B / E-commerce",s:"Visão B2B · CRM B2B|E-commerce & Crédito",d:"Visão B2B: metas, pedidos e ticket médio. CRM B2B: clientes novos do canal, do primeiro contato à compra. E-commerce & Crédito: compras, limite de crédito e acesso ao site (GA4 e GPFácil).",src:"Mapa de dados · 18/11/2026"},
     {id:"ops",x:1420,y:666,w:450,h:90,t:"Operação e gestão",s:"Garantia · Uso do Hub|Vigia ETL · Usuários",d:"Garantia: chamados, retorno da fábrica e satisfação. Uso Dash Comercial: quem usa o Hub. Vigia ETL: avisa se a carga diária funcionou, lendo o LOG do ETL. Usuários: logins e quem vê o quê.",src:"Mapa de dados · 18/11/2026"},
-    {id:"portal",x:1420,y:800,w:450,h:110,t:"Portal do Vendedor",s:"app separado · novo|frota por cidade × pneu",d:"App separado e novo: frota por cidade e comparação de medidas de pneu, cruzando SENATRAN, catálogo de pneus e IBGE. Vai substituir o painel Frota Circulante. A carga de frota para o MySQL (tracejada) ainda está em construção; de onde o app lê a frota hoje: a confirmar.",src:"Mapa de dados · 18/11/2026 · CV"},
+    {id:"portal",x:1420,y:800,w:450,h:110,t:"Portal do Vendedor",s:"app separado · novo|frota por cidade × pneu",d:"App separado e novo: frota por cidade e comparação de medidas de pneu, cruzando SENATRAN, catálogo de pneus e IBGE. Vai substituir o painel Frota Circulante. A carga de frota para o MySQL (tracejada) ainda está em construção.",src:"Mapa de dados · 18/11/2026 · CV"},
   ],
   edges:[
     {k:"sap>etl",st:"dark",d:"M229,362 H316"},{k:"plan>etl",st:"dark",d:"M229,438 H316"},
@@ -1057,7 +1052,7 @@ mapa: {
       ["portal","frotas>portal","O Portal do Vendedor passa a ler daqui a frota tratada."],
       ["ibge","ibge>portal","O IBGE entra no Portal para comparar frota e cidade."]]},
   },
-  orq:`<span class="tag">EM PRODUÇÃO</span><h3>Três relógios, um resumo e uma carga manual</h3><p>O Airflow roda o ETL SAP em três cadências: custo e estoque a cada 5 min, faturamento a cada 30 min e a carga diária às 10:10. Às 11h sai o e-mail de resumo. GA4 e Octadesk entram uma vez por dia, sempre com o dia anterior. O backup das tabelas do Hub é diário.</p><p>As Cargas do Hub não têm relógio: sobem à mão quando chega base nova.</p><p class="hint">O horário do GA4, do Octadesk e do backup não está no mapa: aparecem como "a confirmar".</p><span class="src">Fonte: mapa de dados de 18/11/2026 · CV</span>`,
+  orq:`<span class="tag">EM PRODUÇÃO</span><h3>Três relógios, um resumo e uma carga manual</h3><p>O Airflow roda o ETL SAP em três cadências: custo e estoque a cada 5 min, faturamento a cada 30 min e a carga diária às 10:10. Às 11h sai o e-mail de resumo. GA4 e Octadesk entram uma vez por dia, sempre com o dia anterior. O backup das tabelas do Hub é diário.</p><p>As Cargas do Hub não têm relógio: sobem à mão quando chega base nova.</p><p class="hint">O horário do GA4, do Octadesk e do backup não está no mapa: aparecem tracejados, sem hora.</p><span class="src">Fonte: mapa de dados de 18/11/2026 · CV</span>`,
   lanes(L){
     const X0 = 170, X1 = 970, hx = h => X0 + (X1-X0)*h/24;
     for (let h = 0; h <= 24; h += 3) { L("line",{class:"grid",x1:hx(h),x2:hx(h),y1:40,y2:252}); L("text",{x:hx(h),y:272,"text-anchor":"middle"}).textContent = String(h).padStart(2,"0")+"h"; }
@@ -1066,16 +1061,14 @@ mapa: {
     for (let m = 0; m < 24*60; m += 30) L("rect",{class:"tick",x:hx(m/60)-1,y:82,width:2.5,height:20});
     L("rect",{class:"tick",x:hx(10+10/60)-2,y:118,width:4,height:20}); L("text",{x:hx(10+10/60)+10,y:132}).textContent = "10:10 · exportações do SAP e planilhas";
     L("rect",{class:"tick",x:hx(11)-2,y:154,width:4,height:20}); L("text",{x:hx(11)+10,y:168}).textContent = "11h · resumo por e-mail";
-    L("rect",{class:"conf",x:hx(0),y:190,width:hx(24)-hx(0),height:20,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:204,"text-anchor":"middle"}).textContent = "uma vez por dia, horário a confirmar";
-    L("rect",{class:"conf",x:hx(0),y:226,width:hx(24)-hx(0),height:20,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:240,"text-anchor":"middle"}).textContent = "diário, horário a confirmar";
+    L("rect",{class:"conf",x:hx(0),y:190,width:hx(24)-hx(0),height:20,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:204,"text-anchor":"middle"}).textContent = "uma vez por dia";
+    L("rect",{class:"conf",x:hx(0),y:226,width:hx(24)-hx(0),height:20,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:240,"text-anchor":"middle"}).textContent = "diário";
     return {pos:h => hx(h), period:24, speed:0.8, start:9, y2:252};
   },
   notes:[["Uma fonte para o Hub","Seis caminhos de carga gravam no mesmo MySQL na VPS. Cada painel consulta esse banco na hora em que é aberto."],["Acesso e auditoria","Login e níveis de acesso (RBAC). O Hub registra cada acesso, o painel Usuários mostra quem vê o quê e as tabelas do Hub têm backup diário."],["Falha que aparece","O ETL deixa LOG de cada execução, o Vigia ETL mostra se a carga do dia funcionou e o e-mail de resumo sai às 11h."],["Plano separado da produção","Frota ETL e banco frotas estão tracejados: ainda não rodam. O Portal do Vendedor já existe; o caminho novo da frota é o que falta."]],
-  foot:"Mapa de dados enviado pelo autor em 18/11/2026 (texto e desenho). Medallion em uso, confirmado pelo autor na mesma data. Código fechado (empregador); nomes de parceiros omitidos.",
 },
 
 // ---------------------------------------------------------------- INTEGRAÇÃO COM PARCEIRO (WHATSAPP)
-// Fonte: hub-dados/evidencias/integracao-parceiro-whatsapp-2026-11-04.md (RECONSTRUÍDO). Parceiro sem nome.
 parceiro: {
   label:"Integração com parceiro de IA", prod:true, meta:"em produção · GP Corp BR", blurb:"11 tabelas do SAP para um atendimento com IA no WhatsApp, validadas antes da troca.",
   eyebrow:"Integração · empregador · em produção",
@@ -1095,7 +1088,7 @@ parceiro: {
   nodes:[
     {id:"sap",x:36,y:330,w:193,h:120,t:"SAP B1",s:"exportações|catálogo · vendas|clientes · equipe",d:"Exportações do SAP Business One: catálogo, vendas, clientes e equipe. São a origem das 11 tabelas.",src:"Guia da integração · 04/11/2026"},
     {id:"fora",x:36,y:500,w:193,h:120,t:"Fica na empresa",s:"senha · observação|custo · margem|CPF de sócio",d:"Minimização (LGPD): senhas e observações livres do cadastro, CPF de sócios, custo, margem e impostos, dados da Receita e IDs de sistemas internos não saem. Conferido coluna por coluna no contrato das tabelas. Sai, a pedido do parceiro, só o que o atendimento usa: documento, telefone, e-mail, endereço de entrega, limite de crédito e inadimplência.",src:"Guia da integração · 04/11/2026"},
-    {id:"af",x:300,y:135,w:900,h:66,t:"Agendamento",s:"estoque 10 min · pedidos e itens 30 min · demais tabelas 1x/dia",d:"Estoque a cada 10 min, pedidos e itens a cada 30 min, o resto uma vez por dia. O guia de 04/11 dizia \"vamos ativar\"; o autor confirma que hoje roda em produção. A ferramenta de agendamento não está no guia.",src:"Guia da integração · 04/11/2026 · confirmado pelo autor em 18/11/2026"},
+    {id:"af",x:300,y:135,w:900,h:66,t:"Agendamento",s:"estoque 10 min · pedidos e itens 30 min · demais tabelas 1x/dia",d:"Estoque a cada 10 min, pedidos e itens a cada 30 min, o resto uma vez por dia. Roda em produção. A ferramenta de agendamento não está no guia.",src:"Guia da integração · 04/11/2026"},
     {id:"lock",x:318,y:330,w:294,h:70,t:"1 Cadeado",s:"uma execução por vez",d:"Cadeado (lock) contra cargas concorrentes: uma execução por vez.",src:"Guia da integração · 04/11/2026"},
     {id:"val",x:318,y:420,w:294,h:120,t:"2 Valida antes",s:"colunas e ordem do contrato|chave não vazia e única|obrigatórios · volume",d:"Antes de cada carga: colunas exatamente as do contrato, na mesma ordem; nenhuma chave vazia ou repetida; obrigatórios preenchidos; tamanho da carga coerente com o que está no ar. Coluna fora do contrato é recusada.",src:"Guia da integração · 04/11/2026"},
     {id:"sombra",x:318,y:560,w:294,h:70,t:"3 Tabela sombra",s:"carga fora do ar",d:"A carga vai para uma tabela sombra. Enquanto isso, o parceiro continua lendo a tabela atual.",src:"Guia da integração · 04/11/2026"},
@@ -1110,7 +1103,7 @@ parceiro: {
     {id:"whats",x:1300,y:480,w:550,h:84,t:"Cliente no WhatsApp",s:"identificado e atendido",d:"Atendimento no WhatsApp. Cliente sem telefone válido (~3% da base em 04/11) é tratado como \"a identificar\".",src:"Guia da integração · 04/11/2026"},
     {id:"log",x:40,y:950,w:390,h:64,t:"Diário de bordo",s:"log por execução · avisos e erros",d:"Log por execução: o que leu, quantas linhas, avisos e erros.",src:"Guia da integração · 04/11/2026"},
     {id:"testes",x:470,y:950,w:390,h:64,t:"206 testes",s:"a cada mudança · nada vai ao ar sem passar",d:"206 testes automatizados (telefone, datas, valores, estoque, pedidos, troca da tabela, alertas) rodam a cada mudança. Nada vai ao ar sem passar.",src:"Guia da integração · 04/11/2026 · CV"},
-    {id:"email",x:900,y:950,w:390,h:64,st:"confirmar",t:"Aviso por e-mail",s:"na falha e na volta ao normal",d:"E-mail na falha e na volta ao normal. O guia de 04/11 dizia \"vamos ativar\"; se já está ativo: a confirmar.",src:"Guia da integração · 04/11/2026"},
+    {id:"email",x:900,y:950,w:390,h:64,st:"plano",t:"Aviso por e-mail",s:"na falha e na volta ao normal",d:"E-mail na falha e na volta ao normal. No guia de 04/11 estava como \"vamos ativar\".",src:"Guia da integração · 04/11/2026"},
     {id:"atraso",x:1330,y:950,w:390,h:64,st:"plano",t:"Checagem de atraso",s:"limites: estoque 30 · pedidos 90 min · resto 26 h",d:"Conferência diária do controle_carga: estoque com mais de 30 min, pedidos com mais de 90 min, demais tabelas com mais de 26 h. No guia de 04/11 estava como \"vamos criar\".",src:"Guia da integração · 04/11/2026"},
   ],
   edges:[
@@ -1183,21 +1176,20 @@ parceiro: {
     atraso:{name:"Checagem de atraso (plano)",steps:[
       ["ctrl",null,"O boletim guarda quando cada tabela carregou e a idade do arquivo do SAP."],
       ["atraso","ctrl>atraso","Plano: conferência diária. Estoque com mais de 30 min, pedidos com mais de 90 min, demais com mais de 26 h."],
-      ["email","atraso>email","Atrasou: aviso por e-mail, e outro na volta ao normal. Se o e-mail já está ativo: a confirmar."]]},
+      ["email","atraso>email","Atrasou: aviso por e-mail, e outro na volta ao normal. Esse aviso ainda é plano."]]},
   },
-  orq:`<span class="tag">EM PRODUÇÃO</span><h3>Três relógios, uma carga por vez</h3><p>Estoque a cada 10 min, pedidos e itens a cada 30 min, as outras tabelas uma vez por dia. O cadeado garante uma execução por vez, e a carga completa das 11 tabelas leva cerca de 2 minutos.</p><p>Plano: uma conferência diária do boletim, que avisa estoque com mais de 30 min, pedidos com mais de 90 min e o resto com mais de 26 h.</p><p class="hint">O guia de 04/11 marcava o agendamento como "vamos ativar"; o autor confirma que hoje roda. O horário da carga diária não está no guia.</p><span class="src">Fonte: guia da integração (carga de 04/11/2026)</span>`,
+  orq:`<span class="tag">EM PRODUÇÃO</span><h3>Três relógios, uma carga por vez</h3><p>Estoque a cada 10 min, pedidos e itens a cada 30 min, as outras tabelas uma vez por dia. O cadeado garante uma execução por vez, e a carga completa das 11 tabelas leva cerca de 2 minutos.</p><p>Plano: uma conferência diária do boletim, que avisa estoque com mais de 30 min, pedidos com mais de 90 min e o resto com mais de 26 h.</p><p class="hint">O agendamento roda em produção. O horário da carga diária não está no guia.</p><span class="src">Fonte: guia da integração (carga de 04/11/2026)</span>`,
   lanes(L){
     const X0 = 170, X1 = 970, hx = h => X0 + (X1-X0)*h/24;
     for (let h = 0; h <= 24; h += 3) { L("line",{class:"grid",x1:hx(h),x2:hx(h),y1:40,y2:244}); L("text",{x:hx(h),y:268,"text-anchor":"middle"}).textContent = String(h).padStart(2,"0")+"h"; }
     [{n:"Estoque",s:"a cada 10 min",y:66},{n:"Pedidos e itens",s:"a cada 30 min",y:118},{n:"Demais tabelas",s:"1x/dia",y:170},{n:"Checagem de atraso",s:"plano · diária",y:222}].forEach(l => { L("text",{class:"lname",x:12,y:l.y+2}).textContent = l.n; L("text",{x:12,y:l.y+17}).textContent = l.s; });
     for (let m = 0; m < 24*60; m += 10) L("rect",{class:"tick",x:hx(m/60),y:54,width:1.5,height:24,opacity:.8});
     for (let m = 0; m < 24*60; m += 30) L("rect",{class:"tick",x:hx(m/60)-1,y:106,width:2.5,height:24});
-    L("rect",{class:"conf",x:hx(0),y:158,width:hx(24)-hx(0),height:24,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:174,"text-anchor":"middle"}).textContent = "uma vez por dia, horário a confirmar · tudo junto leva cerca de 2 min";
+    L("rect",{class:"conf",x:hx(0),y:158,width:hx(24)-hx(0),height:24,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:174,"text-anchor":"middle"}).textContent = "uma vez por dia · tudo junto leva cerca de 2 min";
     L("rect",{class:"open",x:hx(0),y:210,width:hx(24)-hx(0),height:24,rx:3}); L("text",{x:(hx(0)+hx(24))/2,y:226,"text-anchor":"middle"}).textContent = "plano: conferência diária do controle_carga";
     return {pos:h => hx(h), period:24, speed:0.8, start:9, y2:244};
   },
-  notes:[["Atomicidade","A carga entra numa tabela sombra e troca com a atual num passo só. Carga vazia ou com menos da metade das linhas cancela a troca: o parceiro nunca lê tabela pela metade."],["Idempotência","Cada carga refaz a tabela na sombra e troca. Rodar de novo dá o mesmo resultado, e o cadeado impede duas execuções ao mesmo tempo."],["Integridade referencial","Conferida em 04/11/2026: pedido sem cliente, item sem nota, preço sem produto e estoque negativo, todos zero. Um item e 236 linhas de estoque com SKU fora do catálogo, em análise."],["Minimização (LGPD)","Senha, observação livre, CPF de sócio, custo, margem e IDs internos ficam na empresa. Sai só o que o atendimento usa, conferido coluna por coluna no contrato."],["Observabilidade","Diário de bordo por execução, boletim por tabela no banco e 206 testes a cada mudança. Aviso por e-mail a confirmar; checagem de atraso no plano."]],
-  foot:"Guia da integração com números da carga de 04/11/2026, enviado pelo autor em 18/11/2026. Em produção, confirmado pelo autor. Código fechado (empregador); o nome do parceiro fica fora até autorização.",
+  notes:[["Atomicidade","A carga entra numa tabela sombra e troca com a atual num passo só. Carga vazia ou com menos da metade das linhas cancela a troca: o parceiro nunca lê tabela pela metade."],["Idempotência","Cada carga refaz a tabela na sombra e troca. Rodar de novo dá o mesmo resultado, e o cadeado impede duas execuções ao mesmo tempo."],["Integridade referencial","Conferida em 04/11/2026: pedido sem cliente, item sem nota, preço sem produto e estoque negativo, todos zero. Um item e 236 linhas de estoque com SKU fora do catálogo, em análise."],["Minimização (LGPD)","Senha, observação livre, CPF de sócio, custo, margem e IDs internos ficam na empresa. Sai só o que o atendimento usa, conferido coluna por coluna no contrato."],["Observabilidade","Diário de bordo por execução, boletim por tabela no banco e 206 testes a cada mudança. Aviso por e-mail e checagem de atraso no plano."]],
 },
 };
 const ORDER = ["hub","mapa","parceiro","frota","dih"];
@@ -1221,7 +1213,7 @@ const GAR = {
     {t:"CI/CD e versionamento",ic:["git","githubactions"],l:["Git, código aberto no GitHub","lint, tipos, pytest e pipeline na amostra"],n:["ci"]},
   ],
   dih:[
-    {t:"Orquestração",ic:["apacheairflow"],l:["6 DAGs finas chamam a CLI","execução no Airflow a confirmar"],n:["af","i1"]},
+    {t:"Orquestração",ic:["apacheairflow"],l:["6 DAGs finas chamam a CLI","sem registro de execução no Airflow"],n:["af","i1"]},
     {t:"Idempotência",ic:["python"],l:["Bronze versionada por sha256","Gold trocada por rename"],n:["i3","bronze","gold"]},
     {t:"Qualidade",ic:["dbt"],l:["contrato YAML e quarentena","gate com 17 checagens"],n:["silver","quar","p1","p2"]},
     {t:"Publicação atômica",ic:["postgresql"],l:["contagem Gold = Postgres","troca de schema em 0,48 s"],n:["pub"]},
@@ -1240,7 +1232,7 @@ const GAR = {
     {t:"Orquestração",ic:[],l:["estoque 10 min, pedidos 30 min","resto 1x/dia, uma execução por vez"],n:["af","lock"]},
     {t:"Atomicidade",ic:["mysql"],l:["tabela sombra e troca num passo","carga pela metade cancela a troca"],n:["sombra","troca","rec"]},
     {t:"Qualidade",ic:[],l:["contrato de colunas e ordem","chave única, obrigatórios, volume","206 testes a cada mudança"],n:["val","rec","testes"]},
-    {t:"Observabilidade",ic:[],l:["diário de bordo por execução","boletim controle_carga por tabela","e-mail a confirmar, atraso no plano"],n:["log","ctrl","email","atraso"]},
+    {t:"Observabilidade",ic:[],l:["diário de bordo por execução","boletim controle_carga por tabela","e-mail e atraso no plano"],n:["log","ctrl","email","atraso"]},
     {t:"Governança (LGPD)",ic:[],l:["senha, custo e CPF de sócio não saem","só o que o atendimento usa"],n:["fora","cli","val"]},
   ],
 };
@@ -1329,7 +1321,6 @@ function build(k){
   document.getElementById("sEyebrow").textContent = S.eyebrow;
   document.getElementById("sTitle").textContent = S.title;
   document.getElementById("sLede").textContent = S.lede;
-  document.getElementById("sFoot").textContent = S.foot;
   document.getElementById("sNotes").innerHTML = S.notes.map(([h,p]) => `<div class="note"><h4>${h}</h4><p>${p}</p></div>`).join("");
   document.getElementById("sDocs").innerHTML = S.docs.filter(([t,u]) => /^(https?:|#)/.test(u)).map(([t,u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("");
   document.getElementById("lgRing").hidden = !S.ring;
@@ -1516,7 +1507,7 @@ function buildGallery(id){
   g.querySelectorAll("svg").forEach((sv, i) => minis.push(renderStatic(ORDER[i], sv)));
 }
 // ---------- inspetor ----------
-const TAG = st => st === "plano" ? ["plano","PLANO OU PENDENTE"] : st === "confirmar" ? ["confirmar","A CONFIRMAR"] : ["",S.prodTag];
+const TAG = st => st === "plano" ? ["plano","PLANO OU PENDENTE"] : st === "confirmar" ? ["confirmar","SÓ NO CÓDIGO"] : ["",S.prodTag];
 function select(id){
   if (mode !== "arq") return;
   selected = id;
