@@ -60,7 +60,7 @@
 </a></li><li><a class="y-card" href="#resultados" data-abre="res-1">
 <span class="y-card-top"><span class="y-ic" data-ic="googlebigquery" aria-hidden="true"></span><span class="y-chip">frota-brasil</span></span>
 <span class="y-card-t">20,3 GB → 0,6 GB</span>
-<span class="y-card-d">Lidos por consulta no BigQuery, com partição e cluster.</span>
+<span class="y-card-d">Consulta de um mês no BigQuery, estimada sobre o Parquet. O ganho vem da partição.</span>
 </a></li><li><a class="y-card" href="#resultados" data-abre="res-2">
 <span class="y-card-top"><span class="y-ic" data-ic="apachespark" aria-hidden="true"></span><span class="y-chip">frota-brasil</span></span>
 <span class="y-card-t">105 s → 20 a 30 s</span>
@@ -313,7 +313,7 @@
 <p class="y-m-chip"><span class="y-dot-n" aria-hidden="true"></span>projeto pessoal · código aberto</p>
 <h3 class="y-m-h">frota-brasil-pipeline</h3>
 <p class="y-m-q">Quantos carros rodam por marca, modelo, ano e município, e com qual motor?</p>
-<ul class="y-m-nums"><li><b>93,0%</b><span>da frota oficial classificada</span></li><li><b>18x menor</b><span>7,80 GB de TXT para 0,43 GB</span></li><li><b>97% menos</b><span>bytes por consulta no BigQuery</span></li><li><b>US$ 3.457 → 96</b><span>por mês, projeção atrás de um painel</span></li></ul>
+<ul class="y-m-nums"><li><b>93,0%</b><span>da frota oficial classificada</span></li><li><b>18x menor</b><span>7,80 GB de TXT para 0,43 GB</span></li><li><b>97% menos</b><span>bytes numa consulta de um mês no BigQuery, estimado</span></li><li><b>US$ 3.457 → 96</b><span>por mês, projeção atrás de um painel</span></li></ul>
 </div><div data-mk="pip-mapa" hidden>
 <p class="y-m-chip"><span class="y-dot-ok" aria-hidden="true"></span>em produção · empregador</p>
 <h3 class="y-m-h">Plataforma de dados · mapa completo</h3>
@@ -336,13 +336,13 @@
 <p class="y-m-links"><a href="#hub/mov/atrasado">Cenário: timestamp atrasado →</a><a href="#hub">Abrir o pipeline →</a></p>
 </div><div class="y-info" data-mk="res-1" hidden>
 <p class="y-m-chip">frota-brasil-pipeline · projeto pessoal</p>
-<h3 class="y-m-h">BigQuery: de 20,3 GB para 0,6 GB lidos por consulta</h3>
+<h3 class="y-m-h">BigQuery: de 20,3 GB para 0,6 GB numa consulta de um mês</h3>
 <div class="y-barras">
 <div class="y-barra"><span>Antes</span><i><b class="y-b-antes" style="width:100%"></b></i><strong>20,3 GB</strong></div>
 <div class="y-barra"><span>Depois</span><i><b class="y-b-dep" style="width:3%"></b></i><strong>0,6 GB</strong></div>
 </div>
-<p class="y-m-cap">97% menos bytes; projeção de US$ 3.457 para US$ 96 por mês (não é fatura)</p>
-<div class="y-m-2"><div><h4>Problema</h4><p>O BigQuery cobra os bytes lidos. Atrás de um painel, a mesma consulta roda mil vezes por dia.</p></div><div><h4>Decisão</h4><p>Partição mensal e cluster por marca, medidos antes sobre o Parquet real.</p></div></div>
+<p class="y-m-cap">estimado sobre o Parquet real, com 36 meses projetados; US$ 3.457 para US$ 96 por mês é projeção, não fatura</p>
+<div class="y-m-2"><div><h4>Problema</h4><p>O BigQuery cobra os bytes lidos. Atrás de um painel, a mesma consulta roda mil vezes por dia.</p></div><div><h4>Decisão</h4><p>Partição mensal, que dá o ganho na consulta de um mês. Cluster por marca para quem filtra uma marca no histórico todo. Tudo estimado antes sobre o Parquet real.</p></div></div>
 <p class="y-m-links"><a href="#frota/mov/drift">Cenário: layout mudou →</a><a href="#frota">Abrir o pipeline →</a></p>
 </div><div class="y-info" data-mk="res-2" hidden>
 <p class="y-m-chip">frota-brasil-pipeline · projeto pessoal</p>
@@ -732,7 +732,7 @@ frota: {
     {id:"test",x:847,y:780,w:186,h:36,cls:"pilldark",t:"dbt test",d:"15 testes de dado e 2 unit tests: not null, faixas, grão único, todo mês do raw nos marts, cobertura de combustível ≥ 70% e de-para sem colisão. Roda depois do dbt run: falha fica visível, mas não impede a leitura do mart.",src:"dbt/models/*.yml · dbt/tests · DAG"},
     {id:"sql",x:1188,y:320,w:194,h:84,t:"SQL",s:"mart_consolidada",d:"Consumo hoje: consulta SQL direta nos marts. Não há dashboard nem API sobre eles neste repositório.",src:"README"},
     {id:"dash",x:1188,y:450,w:194,h:100,t:"Frota & Pneus",s:"em produção na GP|frota por município|medidas de pneu",d:"App em produção dentro da GP Corp BR para o time comercial: frota de veículos leves por município, cruzada com as medidas de pneu do catálogo da empresa. Lê os marts deste pipeline.",src:"Confirmado pelo autor em 18/11/2026 · README do Frota & Pneus"},
-    {id:"bq",x:1470,y:330,w:390,h:130,t:"BigQuery",s:"mesmos modelos dbt|partição mensal · cluster por marca|97% menos bytes por consulta",d:"Alvo alternativo com o mesmo contrato: tudo texto, delete do mês, append em load jobs. Rodado de verdade num projeto Sandbox: as views batem linha a linha com o Postgres. O Sandbox expira partição com mais de 60 dias e não aceita DELETE.",src:"pipeline/load_bq.py · docs/bigquery.md"},
+    {id:"bq",x:1470,y:330,w:390,h:130,t:"BigQuery",s:"mesmos modelos dbt|partição mensal · cluster por marca|97% menos bytes num mês (estimado)",d:"Alvo alternativo com o mesmo contrato: tudo texto, delete do mês, append em load jobs. Rodado de verdade num projeto Sandbox: as views batem linha a linha com o Postgres. O Sandbox expira partição com mais de 60 dias e não aceita DELETE.",src:"pipeline/load_bq.py · docs/bigquery.md"},
     {id:"ci",x:40,y:950,w:380,h:64,t:"GitHub Actions",s:"ruff · mypy · pytest · dbt na amostra",d:"A cada push e PR: lint, formato, tipos, pytest com o conversor Spark (Java 17), pipeline completo na amostra de 75 mil linhas contra um Postgres 16 de serviço, e dbt parse --target bq.",src:".github/workflows/ci.yml · Makefile"},
     {id:"log",x:450,y:950,w:380,h:64,t:"logging",s:"linhas por mês · ErroPipeline → exit 1",d:"Log com contagem de linhas e até 5 exemplos de linha torta. Falha esperada mostra só a mensagem e sai com 1; erro inesperado mantém o traceback.",src:"pipeline/cli.py · erros.py"},
     {id:"red",x:880,y:950,w:380,h:64,t:"Task vermelha",s:"Airflow · build do CI",d:"É todo o caminho de falha hoje: retry no Airflow e depois o estado da task, ou o build quebrado no CI.",src:"DAG · ci.yml"},
@@ -811,7 +811,7 @@ frota: {
     L("line",{class:"sla",x1:hx(15),x2:hx(15),y1:34,y2:246}); L("text",{x:hx(15)+6,y:32}).textContent = "dia 15 (padrão)";
     return {pos:d => hx(1 + d), period:30, speed:1.2, start:0};
   },
-  notes:[["Idempotência","Um mês é a unidade: delete do mes_referencia e COPY numa transação, marts com unique_key = mes_referencia. Reprocessar não duplica, e uma falha devolve o mês antigo inteiro."],["Layout novo na origem","Acima de 0,5% de linhas com número de campos errado, a conversão e a carga abortam. O Parquet é gravado num .tmp e só troca no fim: um arquivo bom nunca vira lixo."],["Custo antes de implantar","Partição mensal e cluster por marca no BigQuery, medidos no Parquet real: 97% menos bytes por consulta de um mês. Projeção de US$ 3.457 para US$ 96 por mês atrás de um dashboard."],["Spark medido, não presumido","20 a 30 s em local[*] contra 105 s do pyarrow, no mesmo mês. Em duas CPUs a JVM come o ganho. O pyarrow fica de fallback."]],
+  notes:[["Idempotência","Um mês é a unidade: delete do mes_referencia e COPY numa transação, marts com unique_key = mes_referencia. Reprocessar não duplica, e uma falha devolve o mês antigo inteiro."],["Layout novo na origem","Acima de 0,5% de linhas com número de campos errado, a conversão e a carga abortam. O Parquet é gravado num .tmp e só troca no fim: um arquivo bom nunca vira lixo."],["Custo antes de implantar","Partição mensal e cluster por marca no BigQuery, estimados sobre o Parquet real com 36 meses projetados: a partição corta 97% dos bytes numa consulta de um mês. Projeção de US$ 3.457 para US$ 96 por mês atrás de um dashboard."],["Spark medido, não presumido","20 a 30 s em local[*] contra 105 s do pyarrow, no mesmo mês. Em duas CPUs a JVM come o ganho. O pyarrow fica de fallback."]],
   foot:"Fontes: código e docs do repositório github.com/AlyssonCaputti/frota-brasil-pipeline (lidos em 16/11/2026) e mensagens de commit. Números medidos pelo autor em abril/2026.",
 },
 
